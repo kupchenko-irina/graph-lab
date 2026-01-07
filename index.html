@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Визуализация Графа</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 25px;
+        }
+
+        h1 {
+            color: #2d3436;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .status-badge {
+            background-color: #00b894;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #6c5ce7;
+        }
+
+        .info-card h3 {
+            color: #6c5ce7;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .site-link {
+            display: block;
+            background-color: #e3f2fd;
+            border: 2px dashed #1976d2;
+            border-radius: 10px;
+            padding: 18px;
+            margin: 25px 0;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2em;
+            color: #0d47a1;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .steps {
+            background-color: #fff8e1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="header">
+            <h1>Визуализация Графа</h1>
+            <div class="status-badge">САЙТ АКТИВЕН</div>
+            <p>Лабораторная работа по сетевому анализу</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Ссылка на сайт</h3>
+            <p>Скопируйте для проверки или отправки преподавателю:</p>
+            <a href="#" id="site-link" class="site-link">Определение адреса...</a>
+            <p><small>Ссылка определяется автоматически на основе вашего репозитория.</small></p>
+        </div>
+
+        <div class="info-card">
+            <h3>Состояние проекта</h3>
+            <p>✅ GitHub Pages настроен</p>
+            <p>✅ Главная страница загружена</p>
+            <p>🔲 Файлы графа (graph.json)</p>
+            <p>🔲 Конфигурация (config.json)</p>
+            <p>🔲 Скрипты визуализации</p>
+        </div>
+
+        <div class="steps">
+            <h3>Следующие шаги</h3>
+            <ol>
+                <li>Загрузите файлы графа через <code>Upload files</code></li>
+                <li>Дождитесь автоматической публикации (2-3 мин)</li>
+                <li>Откройте сайт по ссылке выше для проверки</li>
+                <li>Отправьте ссылку преподавателю</li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            <p>GitHub Pages • Автоматически сгенерированная страница</p>
+        </div>
+    </div>
+
+    <script>
+        // АВТОМАТИЧЕСКОЕ ОПРЕДЕЛЕНИЕ ССЫЛКИ
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Определяем адрес сайта автоматически
+                const currentUrl = window.location.href;
+                let siteUrl;
+                
+                // Если открыт сайт GitHub Pages
+                if (currentUrl.includes('.github.io/')) {
+                    siteUrl = currentUrl.split('/').slice(0, 4).join('/') + '/';
+                } 
+                // Если открыт в репозитории GitHub (предпросмотр)
+                else if (currentUrl.includes('github.com')) {
+                    const parts = currentUrl.split('/');
+                    if (parts.length >= 5) {
+                        const user = parts[3];
+                        const repo = parts[4];
+                        siteUrl = `https://${user}.github.io/${repo}/`;
+                    }
+                }
+                // Резервный вариант
+                else {
+                    siteUrl = 'https://ВАШ_ЛОГИН.github.io/ВАШ_РЕПОЗИТОРИЙ/';
+                }
+                
+                // Обновляем ссылку на странице
+                const linkElement = document.getElementById('site-link');
+                linkElement.textContent = siteUrl;
+                linkElement.href = siteUrl;
+                
+            } catch (error) {
+                // В случае ошибки показываем инструкцию
+                const linkElement = document.getElementById('site-link');
+                linkElement.textContent = 'https://kupchenko-i-rina.github.io/ваш-репозиторий/';
+                linkElement.href = '#';
+            }
+        });
+    </script>
+</body>
+</html>
